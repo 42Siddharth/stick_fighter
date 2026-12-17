@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stick Fighter — Prototype V2</title>
+<title>Stick Fighter — Prototype V3</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0d13;--panel:#111722;--border:#293340;--text:#f2f5fa;--muted:#99a6b7;--blue:#65b9ff;--red:#ff707b;--gold:#ffd17a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1a2636 0%,var(--bg) 65%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -13,16 +13,17 @@ main:fullscreen{position:relative;width:100vw;height:100vh;max-width:none;margin
 @media(max-width:780px){body{padding:12px}.controls{grid-template-columns:1fr 1fr}.moves{grid-row:2;grid-column:span 2}.control{padding:9px;gap:8px}.key{height:24px}.keys{grid-template-columns:repeat(3,24px)}header{gap:6px}.toolbar button{padding:7px 8px;font-size:11px}h1{font-size:15px}.sub{font-size:9px}.mark{display:none}footer{font-size:10px}.legend{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:760px) and (min-width:781px){body{padding:13px}main{width:min(1050px,100%)}header{margin-bottom:9px}.controls{margin-top:9px}.control{padding:9px 13px}footer{margin-top:8px}details{margin-top:8px}}
  .settings{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin:0 auto 18px;max-width:510px;text-align:left}.settings[hidden]{display:none}.settings label{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #435166;background:#151f2dd9;border-radius:7px;padding:10px 12px;font-size:13px;font-weight:650;color:#e2e9f5;cursor:pointer}.settings input{accent-color:#6bbdff;width:18px;height:18px;margin:0}.overlay{overflow:auto}.overlay:has(.settings:not([hidden])) h2{font-size:clamp(24px,4vw,49px);margin:7px 0}.overlay:has(.settings:not([hidden])) p{margin:8px 0 13px}.overlay:has(.settings:not([hidden])) .versus{margin:8px 0}.overlay:has(.settings:not([hidden])) .overlay-inner{padding:8px}.powerguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}.powerguide div{padding:9px;border-radius:7px;background:#171f2c}.powerguide b{display:block;color:#f4daa0;font-size:12px}.powerguide span{font-size:11px;color:#b8c5d6}.controls .moves div:last-child{color:#e2c48b}@media(max-width:650px){.settings{gap:4px;margin-bottom:8px}.settings label{font-size:10px;padding:5px 7px}.settings input{width:13px;height:13px}.overlay-inner{padding:4px}.overlay .primary{padding:7px 15px;font-size:12px}.overlay:has(.settings:not([hidden])) .eyebrow{display:none}.overlay:has(.settings:not([hidden])) p{font-size:10px;margin:4px 0}.overlay:has(.settings:not([hidden])) h2{font-size:22px}.overlay:has(.settings:not([hidden])) .versus{margin:4px 0}}
+ .modepicker{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.settings .modepicker label{gap:6px;flex-direction:column;align-items:stretch}.modepicker select{border:1px solid #52637a;background:#0c1521;color:#f2f5fa;font:inherit;padding:7px 8px;border-radius:6px;width:100%}.modepicker label[hidden]{display:none}.control.p2 .cpu-info{display:none}.control.p2.cpu .keys,.control.p2.cpu .human-info{display:none}.control.p2.cpu .cpu-info{display:block}.cpu-icon{font-size:25px;color:#ff707b;line-height:1}.control.p2.cpu{justify-content:flex-start}.overlay:has(.settings:not([hidden])) .settings{margin-bottom:11px}.overlay:has(.settings:not([hidden])) .eyebrow{font-size:10px}.overlay:has(.settings:not([hidden])) h2{font-size:clamp(24px,3.5vw,42px)}@media(max-height:680px){.settings .modepicker label{padding:5px 8px}.modepicker select{padding:4px}.overlay:has(.settings:not([hidden])) .settings>label{padding:5px 9px}.overlay:has(.settings:not([hidden])) .overlay-inner{padding:4px}}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><div class="mark" aria-hidden="true">S</div><div><h1>Stick Fighter</h1><div class="sub">Prototype V2 · Chaos arena</div></div></div><div class="toolbar"><button id="mute" aria-pressed="false">♫ Sound on</button><button id="pause" disabled>Ⅱ Pause</button><button id="restart" disabled>↻ Restart</button><button id="settingsBtn">⚙ Settings</button><button id="fullscreen">⛶ Fullscreen</button></div></header>
-<div class="arena" id="arena"><canvas id="game" width="1100" height="550" aria-label="Two player stick figure fighting arena"></canvas>
-<div class="overlay" id="overlay"><div class="overlay-inner"><div class="eyebrow" id="overlayTag">First to two wins</div><h2 id="overlayTitle">Stick Fighter</h2><div id="overlayExtra" class="versus"><b class="blue">W A S D</b> VS <b class="red">I J K L</b></div><p id="overlayDesc">Two players. One keyboard. Make every hit count.</p><div class="settings" id="settings"><label>No time limit<input id="noTime" type="checkbox" checked></label><label>Infinite health<input id="infiniteHealth" type="checkbox"></label><label>Power-up drops<input id="powerDrops" type="checkbox" checked></label><label>Destructible arena<input id="destruction" type="checkbox" checked></label></div><button class="primary" id="action">Start match</button><button class="secondary" id="secondary" hidden>Restart match</button></div></div></div>
+<header><div class="brand"><div class="mark" aria-hidden="true">S</div><div><h1>Stick Fighter</h1><div class="sub">Prototype V3 · Solo & local versus</div></div></div><div class="toolbar"><button id="mute" aria-pressed="false">♫ Sound on</button><button id="pause" disabled>Ⅱ Pause</button><button id="restart" disabled>↻ Restart</button><button id="settingsBtn">⚙ Settings</button><button id="fullscreen">⛶ Fullscreen</button></div></header>
+<div class="arena" id="arena"><canvas id="game" width="1100" height="550" aria-label="Stick figure fighting arena"></canvas>
+<div class="overlay" id="overlay"><div class="overlay-inner"><div class="eyebrow" id="overlayTag">First to two wins</div><h2 id="overlayTitle">Stick Fighter</h2><div id="overlayExtra" class="versus"><b class="blue">W A S D</b> VS <b class="red">I J K L</b></div><p id="overlayDesc">Play against the computer or a friend. Make every hit count.</p><div class="settings" id="settings"><div class="modepicker"><label>Game mode<select id="gameMode"><option value="duo">Two players</option><option value="solo">Single player (vs CPU)</option></select></label><label id="difficultyLabel" hidden>CPU difficulty<select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label></div><label>No time limit<input id="noTime" type="checkbox" checked></label><label>Infinite health<input id="infiniteHealth" type="checkbox"></label><label>Power-up drops<input id="powerDrops" type="checkbox" checked></label><label>Destructible arena<input id="destruction" type="checkbox" checked></label></div><button class="primary" id="action">Start match</button><button class="secondary" id="secondary" hidden>Restart match</button></div></div></div>
 <div class="controls">
 <div class="control"><div class="keys"><span class="key jump" data-key="KeyW">W</span><span class="key left" data-key="KeyA">A</span><span class="key attack" data-key="KeyS">S</span><span class="key" data-key="KeyD">D</span></div><div><strong class="blue">Player 1</strong><small>W jump · A/D move<br>S attack</small></div></div>
 <div class="moves"><div><b>Tap attack</b> punch · <b>Forward + attack</b> kick</div><div><b>Air + attack</b> flying kick · <b>Hold + release</b> charge</div><div><b>Back</b> block · <b class="gold">Time back</b> perfect counter</div><div>Equipped item: tap attack to use</div></div>
-<div class="control p2"><div class="keys"><span class="key jump" data-key="KeyI">I</span><span class="key left" data-key="KeyJ">J</span><span class="key attack" data-key="KeyK">K</span><span class="key" data-key="KeyL">L</span></div><div><strong class="red">Player 2</strong><small>I jump · J/L move<br>K attack</small></div></div>
+<div id="p2Control" class="control p2"><div class="keys"><span class="key jump" data-key="KeyI">I</span><span class="key left" data-key="KeyJ">J</span><span class="key attack" data-key="KeyK">K</span><span class="key" data-key="KeyL">L</span></div><div class="human-info"><strong class="red">Player 2</strong><small>I jump · J/L move<br>K attack</small></div><div class="cpu-info"><strong class="red">Computer</strong><small id="cpuDifficulty">Normal · AI opponent</small></div></div>
 </div>
 <footer><span>Auto-facing · Best of 3 · Custom match settings</span><span>Esc to pause · No internet required</span></footer>
 <details><summary>Combat guide</summary><p>Tap attack for a quick punch. Attack while moving towards your opponent to kick, or attack while airborne to fly-kick. Hold the attack key while grounded and neutral for 0.8 seconds, then release for a charged punch. Holding away from your opponent blocks 80% of damage. A fresh backward press within 150 ms of impact causes a perfect counter. A timed press can be released before contact; stay in range. Normal counter attempts have a 600 ms cooldown. A counterstrike can itself be countered: release and tap backward again within the final 150 ms of each retaliation. Each retaliation gives one fresh attempt, even during counter stun or in mid-air. The chain has no cap, but the round timer still applies. Ordinary blocking and attacks are unavailable while stunned; a counterstrike cannot be stopped by a normal block.</p><div class="legend"><div><strong>Punch</strong><span>5 HP · Fast</span></div><div><strong>Kick</strong><span>10 HP · Reach</span></div><div><strong>Flying kick</strong><span>15 HP · Airborne</span></div><div><strong>Charged</strong><span>20 HP · Wind-up</span></div><div><strong>Counter</strong><span>15 HP · Timing</span></div></div><p>Tip: time counters to the opponent's attack animation. If both fighters land a hit at the same instant, they trade blows. A tied round is replayed. Some keyboards cannot register all simultaneous key combinations.</p><p><strong>Power-ups:</strong> walk or jump into a falling pickup. Transformations activate automatically. Weapons replace your attack key until all charges are spent; move, jump, block and counter normally. Only one active or held pickup per player. Dodge lasers by jumping. Craters and destroyed platforms persist across rounds; a new match restores the arena.</p><div class="powerguide"><div><b>Beast Mode</b><span>2× size, 1.5× damage · 7s</span></div><div><b>Speed Devil</b><span>2× movement · 7s</span></div><div><b>Cloak</b><span>Invisible · 5s</span></div><div><b>Laser Gun</b><span>3 beams · 20 HP each</span></div><div><b>Stink Bomb</b><span>Gas · reversed movement 5s</span></div><div><b>Shrink Ray</b><span>50% size · 7s</span></div><div><b>Banana Peel</b><span>5 HP · 2s fall</span></div></div></details>
@@ -50,6 +51,115 @@ const $=id=>document.getElementById(id), keys=new Set(), clamp=(v,a,b)=>Math.max
 const COLORS=['#68baff','#ff707b'], MAP=[{left:'KeyA',right:'KeyD',jump:'KeyW',attack:'KeyS'},{left:'KeyJ',right:'KeyL',jump:'KeyI',attack:'KeyK'}], combatKeys=new Set(MAP.flatMap(Object.values));
 let players=[], wins=[0,0], round=1, matchTime=C.roundTime, phase='menu', countdown=0, roundEnd=0, result='', victory=null, paused=false, clock=0, hitstop=0, shake=0, flash=0, particles=[], labels=[], rings=[], trails=[], last=0, accumulator=0, sfxOn=true, slow=0, audio=null, master=null, noise=null, lastCount=0;
 const names=['PLAYER 1','PLAYER 2'];
+let gameMode='duo',difficulty='normal', ai=null;
+const CPU={
+ easy:{react:.45,think:.25,attack:.60,counter:.12,block:.28,jump:.14,charge:.10,seek:.44,pause:.36},
+ normal:{react:.30,think:.17,attack:.78,counter:.38,block:.46,jump:.32,charge:.20,seek:.68,pause:.23},
+ hard:{react:.20,think:.115,attack:.91,counter:.68,block:.65,jump:.60,charge:.28,seek:.82,pause:.12},
+ expert:{react:.12,think:.085,attack:.96,counter:.86,block:.77,jump:.82,charge:.34,seek:.92,pause:.075}
+};
+const P2Keys=new Set(Object.values(MAP[1]));
+function titleCase(x){return x[0].toUpperCase()+x.slice(1);}
+function selectedMode(){return $('gameMode').value==='solo'?'solo':'duo';}
+function updateModePanel(){
+ const solo=selectedMode()==='solo';$('difficultyLabel').hidden=!solo;
+ $('overlayExtra').innerHTML=solo?'<b class="blue">W A S D</b> VS <b class="red">COMPUTER</b>':'<b class="blue">W A S D</b> VS <b class="red">I J K L</b>';
+}
+function readGameMode(){
+ const chosen=$('gameMode').value;if(chosen==='solo'||chosen==='duo')gameMode=chosen;
+ const d=$('difficulty').value;if(CPU[d])difficulty=d;
+ names[1]=gameMode==='solo'?'COMPUTER':'PLAYER 2';
+ const panel=$('p2Control');if(panel.classList)panel.classList.toggle('cpu',gameMode==='solo');
+ $('cpuDifficulty').textContent=titleCase(difficulty)+' · AI opponent';
+}
+function resetAI(){
+ for(const k of P2Keys)if(gameMode==='solo')keys.delete(k);
+ ai={thinkAt:0,actAt:0,chargeUntil:0,attackSeen:null,defense:null,weaponSeen:null,rayPlan:null,lastX:C.width*.31,lastY:C.ground,seek:null,seekUntil:0};
+}
+function cpuDown(k){if(!keys.has(k)){keys.add(k);inputDown(k);}}
+function cpuUp(k){if(keys.has(k)){keys.delete(k);inputUp(k);}}
+function cpuTap(k){cpuUp(k);cpuDown(k);cpuUp(k);}
+function cpuMove(dir){const m=MAP[1];if(dir===0){cpuUp(m.left);cpuUp(m.right);}else if(dir<0){cpuUp(m.right);cpuDown(m.left);}else{cpuUp(m.left);cpuDown(m.right);}}
+function cpuBack(p){return -p.face*(p.dizzy>0?-1:1);}
+function cpuParry(p){cpuMove(0);cpuMove(cpuBack(p));cpuMove(0);}
+function cpuAttack(style,p){
+ const m=MAP[1];if(style==='kick')cpuMove(p.face);else if(style==='fly'){cpuMove(p.face);if(p.grounded)cpuTap(m.jump);}else cpuMove(0);
+ if(style==='charge'){cpuDown(m.attack);ai.chargeUntil=clock+C.chargeTime+.025;}else cpuTap(m.attack);
+ const a=p.attack&&C.attacks[p.attack.type];ai.actAt=clock+(a?a.wind+a.strike+a.recovery:0)+CPU[difficulty].pause+Math.random()*.10;
+}
+function cpuObserve(p,q,cfg,visible){
+ // Decisions use only observed attack/beam animations, never the human's keys.
+ const a=q.attack,chain=incomingCounter(p),alert=a&&!a.spent&&(visible||chain);
+ if(alert&&a!==ai.attackSeen){
+  ai.attackSeen=a;ai.defense=null;
+  const d=C.attacks[a.type],dist=Math.abs(p.x-q.x),threat=chain||dist<d.reach*sizeOf(q)+sizeOf(p)*22+65;
+  if(threat){
+   const delay=cfg.react*(.74+Math.random()*.43),remaining=d.wind-a.t;
+   const aim=Math.max(delay,remaining-(.035+Math.random()*.075));
+   if(Math.random()<cfg.counter&&aim<remaining-C.step*1.25)ai.defense={attack:a,at:clock+aim,kind:'parry'};
+   else if(!chain&&Math.random()<cfg.block)ai.defense={attack:a,at:clock+delay,kind:'block'};
+   else if(!chain&&Math.random()<cfg.jump)ai.defense={attack:a,at:clock+delay,kind:'jump'};
+  }
+ }
+ if(ai.defense&&(!alert||ai.defense.attack!==a))ai.defense=null;
+ const ray=weapons.find(w=>w.owner===0&&w.type==='laser'&&rayHits(w,p));
+ if(ray&&ray!==ai.weaponSeen){ai.weaponSeen=ray;ai.rayPlan=Math.random()<cfg.jump?{ray,at:clock+cfg.react*(.66+Math.random()*.42)}:null;}
+ if(ai.rayPlan&&!weapons.includes(ai.rayPlan.ray))ai.rayPlan=null;
+}
+function cpuTick(dt){
+ if(gameMode!=='solo'||phase!=='fight'||paused)return;
+ const p=players[1],q=players[0],m=MAP[1],cfg=CPU[difficulty];if(!ai)resetAI();
+ const visible=q.power?.type!=='cloak'||q.hitFlash>0;
+ if(visible){ai.lastX=q.x;ai.lastY=q.y;}
+ const dx=ai.lastX-p.x,dir=Math.sign(dx)||p.face,dist=Math.abs(dx),vertical=Math.abs(ai.lastY-p.y);
+ if(p.rag||p.hp<=0){cpuMove(0);cpuUp(m.attack);ai.chargeUntil=0;return;}
+ cpuObserve(p,q,cfg,visible);
+ // Counter chains allow a fresh backward input despite counter stun.
+ if(ai.defense&&clock>=ai.defense.at){
+  const plan=ai.defense;ai.defense=null;
+  if(plan.kind==='parry'&&(incomingCounter(p)||canAct(p)&&p.grounded&&!p.pending&&clock>=p.counterReady)){cpuParry(p);ai.thinkAt=clock+.12;return;}
+  if(canAct(p)&&!p.pending){if(plan.kind==='block'){cpuMove(cpuBack(p));ai.thinkAt=clock+.23;return;}if(plan.kind==='jump'&&p.grounded){cpuMove(-dir);cpuTap(m.jump);ai.thinkAt=clock+.2;return;}}
+ }
+ if(incomingCounter(p)){cpuMove(0);return;}
+ if(ai.rayPlan&&clock>=ai.rayPlan.at){ai.rayPlan=null;if(canAct(p)&&p.grounded&&!p.pending){cpuTap(m.jump);ai.thinkAt=clock+.18;return;}}
+ if(ai.chargeUntil){if(!p.pending||clock>=ai.chargeUntil){cpuUp(m.attack);ai.chargeUntil=0;const a=p.attack&&C.attacks[p.attack.type];ai.actAt=clock+(a?a.wind+a.strike+a.recovery:0)+cfg.pause;}else return;}
+ if(!canAct(p)){cpuMove(0);return;}
+ if(clock<ai.thinkAt)return;
+ ai.thinkAt=clock+cfg.think*(.85+Math.random()*.30);
+ if(ai.defense&&ai.defense.at<=clock+.20)return;
+ if(p.dizzy>0&&difficulty==='easy'&&Math.random()<.22){cpuMove(-dir);return;}
+ const close=C.attacks.punch.reach*sizeOf(p)+21*sizeOf(q),kick=C.attacks.kick.reach*sizeOf(p)+21*sizeOf(q);
+ const hazard=peels.find(z=>z.owner===0&&Math.abs(z.x-p.x)<95&&Math.abs(z.y-p.y)<60)||gases.find(z=>z.owner===0&&Math.abs(z.x-p.x)<C.powers.gasRadius+25);
+ if(hazard&&Math.random()<cfg.jump){cpuMove(hazard.x<p.x?1:-1);if(p.grounded)cpuTap(m.jump);return;}
+ // If an opponent visibly aims a laser, evasive movement has a difficulty-dependent chance.
+ if(visible&&q.power?.type==='laser'&&p.grounded&&dist>115&&Math.random()<cfg.jump*.12){cpuMove(dir);cpuTap(m.jump);return;}
+ // Compete for a power-up, with a short commitment rather than constantly changing direction.
+ if(pickup&&!p.power&&dist>close*.8){
+  if(ai.seek!==pickup){ai.seek=pickup;ai.seekUntil=Math.random()<cfg.seek?clock+1.8:0;}
+  if(clock<ai.seekUntil&&Math.abs(pickup.x-p.x)>17){cpuMove(Math.sign(pickup.x-p.x));if(p.grounded&&p.y-pickup.y>95&&Math.abs(pickup.x-p.x)<85&&Math.random()<cfg.jump*.75)cpuTap(m.jump);return;}
+ }
+ if(p.power?.shots&&clock>=ai.actAt&&p.weaponCooldown<=0){
+  const type=p.power.type,range=type==='gas'?102:type==='banana'?300:C.width;
+  const aligned=type==='gas'||type==='banana'?vertical<70:ai.lastY-145*sizeOf(q)<=p.y-96*sizeOf(p)&&ai.lastY>=p.y-96*sizeOf(p);
+  if(dist<range&&aligned&&Math.random()<cfg.attack){cpuMove(0);cpuTap(m.attack);ai.actAt=clock+cfg.pause+.15;return;}
+ }
+ // Platform positioning: move off a ledge or jump to close vertical distance.
+ if(vertical>70&&p.grounded&&dist<150&&Math.random()<cfg.jump+.10){if(p.platform&&p.y<ai.lastY)cpuMove(p.x<p.platform.u*C.width?-1:1);else{cpuMove(dir);cpuTap(m.jump);}return;}
+ if(clock<ai.actAt){if(dist<close*.85&&Math.random()<cfg.block*.45)cpuMove(-dir);else cpuMove(dist>kick?dir:0);return;}
+ if(visible&&q.pending&&clock-q.pending.at>.45&&dist<kick&&Math.random()<cfg.block){cpuMove(-dir);return;}
+ if(visible&&q.power?.type==='beast'&&!p.power&&dist<kick*1.25&&Math.random()<cfg.block*.32){cpuMove(-dir);if(p.grounded&&Math.random()<cfg.jump*.45)cpuTap(m.jump);return;}
+ if(dist<=kick+18&&vertical<90&&Math.random()<cfg.attack){
+  if(p.power?.shots){cpuMove(0);cpuTap(m.attack);ai.actAt=clock+cfg.pause;return;}
+  if(!p.grounded){cpuAttack('fly',p);return;}
+  if(dist>close*.85){cpuAttack('kick',p);return;}
+  if(visible&&q.attack?.spent&&Math.random()<cfg.charge){cpuAttack('charge',p);return;}
+  if(Math.random()<cfg.charge*.42){cpuAttack('charge',p);return;}
+  cpuAttack('punch',p);return;
+ }
+ if(dist>kick+18){cpuMove(dir);if(p.grounded&&dist<kick+115&&Math.random()<cfg.jump*.17)cpuTap(m.jump);}
+ else if(Math.random()<cfg.block*.32)cpuMove(-dir);else cpuMove(0);
+}
+
 const POWERS={beast:{name:'BEAST MODE',icon:'B',col:'#ffad5a',duration:C.powers.beastTime},speed:{name:'SPEED DEVIL',icon:'»',col:'#60e9c6',duration:C.powers.speedTime},cloak:{name:'CLOAK',icon:'◌',col:'#b2c2ff',duration:C.powers.cloakTime},laser:{name:'LASER GUN',icon:'L',col:'#ff607c',shots:C.powers.laserShots},gas:{name:'STINK BOMB',icon:'≈',col:'#c2ed5b',shots:1},shrink:{name:'SHRINK RAY',icon:'↓',col:'#c8a4ff',shots:1},banana:{name:'BANANA PEEL',icon:'⌁',col:'#ffe273',shots:1}};
 let mode={noTime:true,infiniteHealth:false,powerDrops:true,destruction:true}, terrain=[], platforms=[], debris=[], scars=[], pickup=null, nextDrop=0, weapons=[], gases=[], peels=[], beams=[];
 const freshDrop=()=>C.powers.dropMin+Math.random()*(C.powers.dropMax-C.powers.dropMin);
@@ -128,8 +238,8 @@ case 'ko':tone(90,27,.55,.6,'triangle');hiss(.23,.25,670);break;
 case 'win':[330,415,493,660].forEach((f,i)=>tone(f,f,.28,.17,'triangle',i*.085));break;
 }}
 function fighter(i){return {i,x:C.width*(i?760/1100:340/1100),y:C.ground,vx:0,vy:0,face:i?-1:1,hp:C.health,displayHp:C.health,grounded:true,walk:0,attack:null,pending:null,stun:0,guardAt:-100,counterReady:0,guardFace:0,hitFlash:0,land:0,rag:null,chargeSound:false,guardLock:0,power:null,shrink:0,dizzy:0,slip:0,weaponCooldown:0,weaponFlash:0,damageDone:0,stompAt:0,platform:null};}
-function resetRound(){players=[fighter(0),fighter(1)];for(const p of players)p.y=floorAt(p.x);clearRoundPowers();matchTime=C.roundTime;phase='countdown';countdown=C.countdown;lastCount=0;roundEnd=0;victory=null;hitstop=0;slow=0;shake=0;flash=0;particles=[];labels=[];rings=[];trails=[];keys.clear();paused=false;updateKeyUI();}
-function newMatch(){unlockAudio();readMode();resetTerrain();wins=[0,0];round=1;clock=0;resetRound();hideOverlay();$('pause').textContent='Ⅱ Pause';$('pause').disabled=false;$('restart').disabled=false;}
+function resetRound(){players=[fighter(0),fighter(1)];for(const p of players)p.y=floorAt(p.x);clearRoundPowers();matchTime=C.roundTime;phase='countdown';countdown=C.countdown;lastCount=0;roundEnd=0;victory=null;hitstop=0;slow=0;shake=0;flash=0;particles=[];labels=[];rings=[];trails=[];keys.clear();resetAI();paused=false;updateKeyUI();}
+function newMatch(){unlockAudio();readGameMode();readMode();resetTerrain();wins=[0,0];round=1;clock=0;resetRound();hideOverlay();$('pause').textContent='Ⅱ Pause';$('pause').disabled=false;$('restart').disabled=false;}
 function forward(p){return ((keys.has(MAP[p.i].right)?1:0)-(keys.has(MAP[p.i].left)?1:0))*(p.dizzy>0?-1:1);}
 function canAct(p){return p.hp>0&&!p.attack&&p.stun<=0&&!p.rag&&p.guardLock<=0;}
 function isBlocking(p){return canAct(p)&&!p.pending&&p.grounded&&forward(p)===-p.face;}
@@ -139,14 +249,15 @@ function incomingCounter(p){const a=players[1-p.i]?.attack;return a?.type==='cou
 function inputDown(code){if(phase!=='fight'||paused)return;for(const p of players){const m=MAP[p.i];if(code===m.left||code===m.right){const dir=(code===m.left?-1:1)*(p.dizzy>0?-1:1);const incoming=incomingCounter(p);const back=-p.face;if(dir===back){if(incoming){if(incoming.defenseAt===undefined){incoming.defenseAt=incoming.t;}}else if(canAct(p)&&!p.pending&&p.grounded&&clock>=p.counterReady){p.guardAt=clock;p.guardFace=p.face;p.counterReady=clock+C.counterCooldown;}}}if(code===m.jump&&canAct(p)&&!p.pending&&p.grounded){p.grounded=false;p.platform=null;p.vy=-C.jump;p.guardAt=-100;sound('jump');dust(p.x,p.y,8);}if(code===m.attack&&canAct(p)){if(p.weaponCooldown>0)continue;if(p.power?.shots){weaponStrike(p);continue;}if(!p.grounded)attackStart(p,'flying');else if(forward(p)===p.face)attackStart(p,'kick');else{p.pending={at:clock};p.guardAt=-100;p.chargeSound=false;}}}}
 function inputUp(code){if(phase!=='fight'||paused)return;for(const p of players)if(code===MAP[p.i].attack&&p.pending){const held=clock-p.pending.at;p.pending=null;if(canAct(p)){const type=!p.grounded?'flying':held>=C.chargeTime?'charged':forward(p)===p.face?'kick':'punch';attackStart(p,type);}}}
 function updateKeyUI(){document.querySelectorAll('[data-key]').forEach(el=>el.classList.toggle('active',keys.has(el.dataset.key)));}
-window.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();if(!e.repeat)togglePause();return;}if(!combatKeys.has(e.code))return;e.preventDefault();if(e.repeat||keys.has(e.code))return;unlockAudio();keys.add(e.code);inputDown(e.code);updateKeyUI();});
-window.addEventListener('keyup',e=>{if(!combatKeys.has(e.code))return;e.preventDefault();keys.delete(e.code);inputUp(e.code);updateKeyUI();});
+window.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();if(!e.repeat)togglePause();return;}if(!combatKeys.has(e.code))return;e.preventDefault();if(gameMode==='solo'&&P2Keys.has(e.code))return;if(e.repeat||keys.has(e.code))return;unlockAudio();keys.add(e.code);inputDown(e.code);updateKeyUI();});
+window.addEventListener('keyup',e=>{if(!combatKeys.has(e.code))return;e.preventDefault();if(gameMode==='solo'&&P2Keys.has(e.code))return;keys.delete(e.code);inputUp(e.code);updateKeyUI();});
 window.addEventListener('blur',()=>{keys.clear();players.forEach(p=>p.pending=null);updateKeyUI();if(!paused&&(phase==='fight'||phase==='countdown'))togglePause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&(phase==='fight'||phase==='countdown'))togglePause();});
 function overlay(tag,title,desc,button,extra='',secondary=false){$('settings').hidden=phase!=='menu';$('overlayTag').textContent=tag;$('overlayTitle').textContent=title;$('overlayDesc').textContent=desc;$('action').textContent=button;$('overlayExtra').innerHTML=extra;$('overlayExtra').hidden=!extra;$('secondary').hidden=!secondary;$('overlay').hidden=false;}
 function hideOverlay(){$('overlay').hidden=true;}
-function togglePause(){if(phase==='menu'||phase==='matchend')return;paused=!paused;keys.clear();players.forEach(p=>{p.pending=null;p.guardAt=-100;if(p.attack?.type==='counter')delete p.attack.defenseAt;});updateKeyUI();if(paused){overlay('Match paused','Paused','Take a breath. Resume when both players are ready.','Resume','',true);$('pause').textContent='▶ Resume';}else{unlockAudio();hideOverlay();$('pause').textContent='Ⅱ Pause';}}
-$('settingsBtn').onclick=()=>{phase='menu';paused=false;keys.clear();updateKeyUI();$('pause').disabled=true;$('restart').disabled=true;overlay('Match settings','Stick Fighter','Choose your rules. Start a new match to apply them.','Start match','<b class="blue">W A S D</b> VS <b class="red">I J K L</b>');};
+function togglePause(){if(phase==='menu'||phase==='matchend')return;paused=!paused;keys.clear();resetAI();players.forEach(p=>{p.pending=null;p.guardAt=-100;if(p.attack?.type==='counter')delete p.attack.defenseAt;});updateKeyUI();if(paused){overlay('Match paused','Paused','Take a breath. Resume when you’re ready.','Resume','',true);$('pause').textContent='▶ Resume';}else{unlockAudio();hideOverlay();$('pause').textContent='Ⅱ Pause';}}
+$('gameMode').onchange=updateModePanel;
+$('settingsBtn').onclick=()=>{phase='menu';paused=false;keys.clear();updateKeyUI();$('pause').disabled=true;$('restart').disabled=true;overlay('Match settings','Stick Fighter','Choose your rules. Start a new match to apply them.','Start match','<b class="blue">W A S D</b> VS <b class="red">I J K L</b>');updateModePanel();};
 $('action').onclick=()=>{if(paused)togglePause();else newMatch();};$('secondary').onclick=()=>newMatch();$('restart').onclick=()=>{newMatch();$('pause').textContent='Ⅱ Pause';};$('pause').onclick=togglePause;
 $('mute').onclick=()=>{sfxOn=!sfxOn;$('mute').textContent=sfxOn?'♫ Sound on':'♪ Sound off';$('mute').setAttribute('aria-pressed',String(!sfxOn));if(master)master.gain.value=sfxOn?C.audioVolume:0;if(sfxOn)unlockAudio();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('main').requestFullscreen();}catch(e){$('fullscreen').textContent='Fullscreen unavailable';setTimeout(()=>{$('fullscreen').textContent='⛶ Fullscreen';},1800);}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'⛶ Exit fullscreen':'⛶ Fullscreen';});
@@ -192,7 +303,7 @@ function updateEffects(dt){updateDebris(dt);for(const z of scars)z.heat=Math.max
 function tick(dt){if(paused||phase==='menu'||phase==='matchend')return;updateEffects(dt);if(hitstop>0){hitstop=Math.max(0,hitstop-dt);return;}const scale=slow>0?(phase==='roundend'?.40:.63):1;slow=Math.max(0,slow-dt);dt*=scale;clock+=dt;
  if(phase==='countdown'){countdown-=dt;let n=Math.ceil(countdown);if(n!==lastCount&&n>0){lastCount=n;sound('tick');}if(countdown<=0){phase='fight';sound('fight');tag(C.width/2,195,'FIGHT!','#f2f6ff',43);}return;}
  if(phase==='roundend'){players.forEach(p=>updateFighter(p,dt,false));roundEnd-=dt;if(roundEnd<=0)advanceRound();return;}
- updateFaces();players.forEach(p=>updateFighter(p,dt));separate();updateFaces();resolveHits();if(phase==='fight')updatePowers(dt);if(phase==='fight'&&!mode.noTime){matchTime=Math.max(0,matchTime-dt);if(matchTime<=0)endRound();}
+ updateFaces();cpuTick(dt);players.forEach(p=>updateFighter(p,dt));separate();updateFaces();resolveHits();if(phase==='fight')updatePowers(dt);if(phase==='fight'&&!mode.noTime){matchTime=Math.max(0,matchTime-dt);if(matchTime<=0)endRound();}
 }
 // Joint poses are authored in local coordinates, then mirrored and interpolated.
 const base={head:[0,-127],neck:[0,-111],shoulder:[1,-103],hip:[0,-60],elbow1:[19,-88],hand1:[38,-104],elbow2:[-21,-88],hand2:[3,-100],knee1:[24,-34],foot1:[30,-2],knee2:[-24,-34],foot2:[-33,-2]};
@@ -280,7 +391,7 @@ function drawPowerFX(){
  for(const z of peels){g.save();g.translate(z.x,z.y);g.rotate(z.landed?0:clock*8);g.lineCap='round';line([-11,-3],[0,2],5,'#ffe273');line([0,2],[10,-5],5,'#ffe273');line([0,2],[0,-12],5,'#ffe273');g.restore();}
 }
 function drawFX(){drawPowerFX();for(const t of trails){g.save();g.globalAlpha=t.life/t.max*.26;circle(t.x,t.y,5,t.col);g.restore();}for(const r of rings){const pr=1-r.life/r.max;g.save();g.globalAlpha=(1-pr)*.65;circle(r.x,r.y,r.size*(.35+pr),r.col,2.5*(1-pr)+.5);g.restore();}for(const p of particles){g.save();g.globalAlpha=clamp(p.life/p.max*1.6,0,1);g.lineCap='round';line([p.x,p.y],[p.x-p.vx*.027,p.y-p.vy*.027],p.size,p.col);g.restore();}for(const l of labels){g.save();g.globalAlpha=clamp(l.life/.25,0,1);g.shadowColor='#000';g.shadowBlur=6;text(l.text,l.x,l.y,l.size,l.col,'center',900);g.restore();}}
-function hud(){const barWidth=Math.max(60,Math.min(C.width*.345,(C.width-208)/2)),x0=32,x1=C.width-32-barWidth,by=54;for(const p of players){const left=p.i===0,x=left?x0:x1,col=COLORS[p.i],fill=barWidth*p.hp/C.health,delayed=barWidth*p.displayHp/C.health;text(names[p.i],left?x:x+barWidth,26,16,col,left?'left':'right',850);rounded(x,by,barWidth,16,5,'#334050');if(delayed>0)rounded(left?x:x+barWidth-delayed,by,delayed,16,4,'#dcb76b');if(fill>0)rounded(left?x:x+barWidth-fill,by,fill,16,4,col);text(mode.infiniteHealth?'∞ HP · '+Math.round(p.damageDone)+' DMG':Math.ceil(p.hp)+' HP',left?x:x+barWidth,85,13,'#b5c3d4',left?'left':'right',650);for(let i=0;i<C.winsToMatch;i++){let xx=left?x+i*19+6:x+barWidth-i*19-6;circle(xx,105,5,wins[p.i]>i?col:'#354354');}if(p.power){const d=POWERS[p.power.type],label=d.name+(p.power.left!==undefined?' · '+Math.ceil(p.power.left)+'s':' · '+p.power.shots+' · '+(p.i?'K':'S')+' TO USE'),pw=Math.min(barWidth,260);rounded(left?x:x+barWidth-pw,124,pw,25,5,'#111a25ee');text(label,left?x+7:x+barWidth-7,137,12,d.col,left?'left':'right',750);}if(p.dizzy>0||p.shrink>0)text((p.dizzy>0?'DIZZY '+Math.ceil(p.dizzy)+'s ':'')+(p.shrink>0?'TINY '+Math.ceil(p.shrink)+'s':''),left?x:x+barWidth,161,11,'#c7e68a',left?'left':'right',700);if(p.pending){let q=clamp((clock-p.pending.at)/C.chargeTime,0,1);if(q>.16){rounded(x,113,barWidth,4,2,'#394657');rounded(left?x:x+barWidth-barWidth*q,113,q*barWidth,4,2,q>=1?'#ffd17a':col);}}}
+function hud(){const barWidth=Math.max(60,Math.min(C.width*.345,(C.width-208)/2)),x0=32,x1=C.width-32-barWidth,by=54;for(const p of players){const left=p.i===0,x=left?x0:x1,col=COLORS[p.i],fill=barWidth*p.hp/C.health,delayed=barWidth*p.displayHp/C.health;text(p.i===1&&gameMode==='solo'?'CPU · '+difficulty.toUpperCase():names[p.i],left?x:x+barWidth,26,16,col,left?'left':'right',850);rounded(x,by,barWidth,16,5,'#334050');if(delayed>0)rounded(left?x:x+barWidth-delayed,by,delayed,16,4,'#dcb76b');if(fill>0)rounded(left?x:x+barWidth-fill,by,fill,16,4,col);text(mode.infiniteHealth?'∞ HP · '+Math.round(p.damageDone)+' DMG':Math.ceil(p.hp)+' HP',left?x:x+barWidth,85,13,'#b5c3d4',left?'left':'right',650);for(let i=0;i<C.winsToMatch;i++){let xx=left?x+i*19+6:x+barWidth-i*19-6;circle(xx,105,5,wins[p.i]>i?col:'#354354');}if(p.power){const d=POWERS[p.power.type],label=d.name+(p.power.left!==undefined?' · '+Math.ceil(p.power.left)+'s':' · '+p.power.shots+' · '+(p.i===1&&gameMode==='solo'?'CPU':(p.i?'K':'S')+' TO USE')),pw=Math.min(barWidth,260);rounded(left?x:x+barWidth-pw,124,pw,25,5,'#111a25ee');text(label,left?x+7:x+barWidth-7,137,12,d.col,left?'left':'right',750);}if(p.dizzy>0||p.shrink>0)text((p.dizzy>0?'DIZZY '+Math.ceil(p.dizzy)+'s ':'')+(p.shrink>0?'TINY '+Math.ceil(p.shrink)+'s':''),left?x:x+barWidth,161,11,'#c7e68a',left?'left':'right',700);if(p.pending){let q=clamp((clock-p.pending.at)/C.chargeTime,0,1);if(q>.16){rounded(x,113,barWidth,4,2,'#394657');rounded(left?x:x+barWidth-barWidth*q,113,q*barWidth,4,2,q>=1?'#ffd17a':col);}}}
  rounded(C.width/2-49,20,98,77,11,'#0d1420b8');text(mode.noTime?'∞':String(Math.ceil(matchTime)).padStart(2,'0'),C.width/2,47,40,!mode.noTime&&matchTime<=10?'#ff8b90':'#f5f8ff','center',900);text('ROUND '+round,C.width/2,82,11,'#adbacb','center',750);
  const chain=players.find(p=>p.attack?.type==='counter'&&p.attack.parry&&!p.attack.spent)?.attack;
  if(phase==='fight'&&chain){const center=C.width/2;const txt='COUNTER CHAIN  ×'+chain.chain;rounded(center-112,120,224,34,8,'#161b25d9');text(txt,center,137,16,'#ffd17a','center',850);}
@@ -296,5 +407,5 @@ function resizeWorld(w,h){
 }
 function render(){const dpr=Math.min(2,window.devicePixelRatio||1),width=Math.max(1,Math.round(canvas.clientWidth*dpr)),height=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}resizeWorld(width,height);g.setTransform(canvas.width/C.width,0,0,canvas.height/C.height,0,0);background();g.save();if(shake>0){let dx=(Math.random()-.5)*shake*1.5,dy=(Math.random()-.5)*shake;g.translate(dx,dy);background();}players.forEach(shadow);players.forEach(drawFighter);drawFX();g.restore();if(flash>0){g.fillStyle='rgba(255,238,204,'+(flash*.65)+')';g.fillRect(0,0,C.width,C.height);}hud();}
 function frame(now){if(!last)last=now;accumulator+=Math.min(.064,(now-last)/1000);last=now;while(accumulator>=C.step){tick(C.step);accumulator-=C.step;}render();requestAnimationFrame(frame);}
-resetTerrain();players=[fighter(0),fighter(1)];render();requestAnimationFrame(frame);
+resetTerrain();players=[fighter(0),fighter(1)];resetAI();updateModePanel();render();requestAnimationFrame(frame);
 </script></body></html>
